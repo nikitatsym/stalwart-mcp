@@ -1,0 +1,74 @@
+"""Smoke tests for tool registration - no live Stalwart needed.
+
+Everything here inspects state built at import time by
+`stalwart_mcp.server._register_tools()`, so a broken registry/decorator
+change fails here instead of surfacing only through a live MCP client.
+"""
+
+import inspect
+
+import stalwart_mcp.tools as tools_module
+from stalwart_mcp.registry import ROOT
+from stalwart_mcp.server import _all_grouped, _group_ops, mcp
+
+EXPECTED_GROUPS = {"stalwart_read", "stalwart_write", "stalwart_delete", "stalwart_admin"}
+
+
+def test_server_imports_and_registers_tools():
+    """Import succeeding at all means _register_tools() ran without error."""
+    assert mcp.name == "stalwart"
+    assert _group_ops  # at least one group got populated
+
+
+def test_meta_tools_expose_expected_groups():
+    """_group_ops keys and the registered MCP meta-tool names match exactly."""
+    assert set(_group_ops.keys()) == EXPECTED_GROUPS
+    registered = set(mcp._tool_manager._tools.keys())
+    assert EXPECTED_GROUPS <= registered
+
+
+def test_root_tool_registered_outside_groups():
+    """stalwart_version is a ROOT op: a direct MCP tool, not part of any group."""
+    assert "stalwart_version" in mcp._tool_manager._tools
+    assert "StalwartVersion" not in _all_grouped
+
+
+def test_every_decorated_op_is_registered_in_its_group():
+    """Every @_op(group)-tagged function in tools.py round-trips into
+    _group_ops / _all_grouped under its own group."""
+    seen = 0
+    for name, fn in inspect.getmembers(tools_module, inspect.isfunction):
+        if not hasattr(fn, "_mcp_group"):
+            continue
+        group = fn._mcp_group
+        if group is ROOT:
+            continue
+        seen += 1
+        pascal = "".join(w.capitalize() for w in name.split("_"))
+        assert pascal in _group_ops[group.name], (
+            f"{name} tagged for {group.name!r} but missing from _group_ops"
+        )
+        assert _all_grouped[pascal] == group.name
+    assert seen > 0  # the loop actually found tagged ops
+
+
+def test_every_registered_operation_has_a_docstring():
+    """`_op` raises at import if a function lacks a docstring; pin the
+    guarantee directly so a future registry change can't quietly drop it."""
+    checked = 0
+    for group_name, ops in _group_ops.items():
+        for pascal_name, fn in ops.items():
+            assert fn.__doc__, f"{group_name}.{pascal_name} has no docstring"
+            checked += 1
+    assert checked > 0
+
+
+def test_operation_counts_per_group():
+    """Pinned counts: walking only decorated functions cannot notice one that
+    lost its decorator, so an op silently leaving the MCP surface needs this."""
+    assert {g: len(ops) for g, ops in _group_ops.items()} == {
+        "stalwart_read": 19,
+        "stalwart_write": 16,
+        "stalwart_delete": 11,
+        "stalwart_admin": 10,
+    }

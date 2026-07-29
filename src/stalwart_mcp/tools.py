@@ -80,7 +80,7 @@ def stalwart_version():
     try:
         _get_client().get_text("/health/live")
         service = {"status": "ok"}
-    except Exception:
+    except Exception:  # noqa: BLE001 - version check must always return a status, never crash
         service = {"status": "error"}
     return {"mcp": version("stalwart-mcp"), "service": service}
 
