@@ -7,9 +7,17 @@ change fails here instead of surfacing only through a live MCP client.
 
 import inspect
 
+import pytest
+
 import stalwart_mcp.tools as tools_module
-from stalwart_mcp.registry import ROOT
-from stalwart_mcp.server import _all_grouped, _group_ops, mcp
+from stalwart_mcp.registry import ROOT, Group
+from stalwart_mcp.server import (
+    _EXAMPLE_OPERATION,
+    _all_grouped,
+    _group_ops,
+    _validate_doc_examples,
+    mcp,
+)
 
 EXPECTED_GROUPS = {"stalwart_read", "stalwart_write", "stalwart_delete", "stalwart_admin"}
 
@@ -61,6 +69,36 @@ def test_every_registered_operation_has_a_docstring():
             assert fn.__doc__, f"{group_name}.{pascal_name} has no docstring"
             checked += 1
     assert checked > 0
+
+
+def test_group_doc_examples_name_registered_operations():
+    """Group docs advertise example operations by hand, so a renamed tool function
+    would otherwise leave an agent's first call against that group failing."""
+    groups = [
+        obj
+        for _, obj in inspect.getmembers(tools_module, lambda o: isinstance(o, Group))
+        if obj.name in _group_ops
+    ]
+    assert len(groups) == len(_group_ops)
+    for group in groups:
+        for name in _EXAMPLE_OPERATION.findall(group.doc):
+            if name == "help":
+                continue
+            assert name in _group_ops[group.name], (
+                f"{group.name} example names {name!r}, which it does not expose"
+            )
+
+
+def test_doc_example_validation_rejects_unknown_operation():
+    """The registration-time guard itself: unknown names raise, "help" is allowed."""
+    with pytest.raises(RuntimeError, match="NoSuchOp"):
+        _validate_doc_examples(
+            "stalwart_read",
+            'Example: stalwart_read(operation="NoSuchOp")',
+            {"ListPrincipals": None},
+        )
+
+    _validate_doc_examples("stalwart_read", 'operation="help"', {})
 
 
 def test_operation_counts_per_group():
