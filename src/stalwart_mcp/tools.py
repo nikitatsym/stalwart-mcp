@@ -1,3 +1,5 @@
+from importlib.metadata import version
+
 from .client import StalwartClient
 from .registry import ROOT, Group, _op
 
@@ -75,14 +77,8 @@ stalwart_admin = Group(
 @_op(ROOT)
 def stalwart_version():
     """Get the Stalwart MCP server version and service status."""
-    from importlib.metadata import version
-
-    try:
-        _get_client().get_text("/health/live")
-        service = {"status": "ok"}
-    except Exception:  # noqa: BLE001 - version check must always return a status, never crash
-        service = {"status": "error"}
-    return {"mcp": version("stalwart-mcp"), "service": service}
+    _get_client().get_text("/healthz/live")
+    return {"mcp": version("stalwart-mcp"), "service": {"status": "ok"}}
 
 
 # ── stalwart_read ─────────────────────────────────────────────────────
@@ -369,11 +365,11 @@ def stop_queue():
 
 
 @_op(stalwart_write)
-def reschedule_messages(filter: str | None = None):
-    """Bulk reschedule queued messages. filter: query string."""
+def reschedule_messages(text: str | None = None):
+    """Bulk reschedule queued messages. text: substring match on sender or recipient."""
     params: dict = {}
-    if filter is not None:
-        params["filter"] = filter
+    if text is not None:
+        params["text"] = text
     return _ok(_get_client().patch("/api/queue/messages", params=params))
 
 
@@ -489,20 +485,18 @@ def update_encryption(
 
 
 @_op(stalwart_write)
-def update_auth(
-    type: str | None = None,
-    totp_token: str | None = None,
-    app_passwords: list | None = None,
-):
-    """Update authentication settings (2FA, app passwords)."""
-    body: dict = {}
-    if type is not None:
-        body["type"] = type
-    if totp_token is not None:
-        body["totpToken"] = totp_token
-    if app_passwords is not None:
-        body["appPasswords"] = app_passwords
-    return _ok(_get_client().post("/api/account/auth", json=body))
+def update_auth(changes: list):
+    """Update authentication settings. changes: array of tagged operations. Types:
+    - AddAppPassword:    {"type": "addAppPassword", "name": "...", "password": "..."}
+    - RemoveAppPassword: {"type": "removeAppPassword", "name": "..."}
+    - SetPassword:       {"type": "setPassword", "password": "..."}
+    - EnableOtpAuth:     {"type": "enableOtpAuth", "url": "otpauth://..."}
+    - DisableOtpAuth:    {"type": "disableOtpAuth", "url": null}
+
+    The last three need Basic auth; this server authenticates with a Bearer
+    token, so Stalwart rejects them. Only the app-password types work here.
+    """
+    return _ok(_get_client().post("/api/account/auth", json=changes))
 
 
 # ── stalwart_delete ───────────────────────────────────────────────────

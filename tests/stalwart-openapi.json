@@ -1,0 +1,3961 @@
+{
+  "info": {
+    "title": "Stalwart API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/account/auth": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "appPasswords": [],
+                    "otpEnabled": false
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "appPasswords": {
+                          "items": {},
+                          "type": "array"
+                        },
+                        "otpEnabled": {
+                          "type": "boolean"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Obtain Account Authentication Settings"
+      },
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": [
+                {
+                  "name": "dGVzdCQyMDI1LTAxLTA1VDE0OjEyOjUxLjg0NyswMDowMA==",
+                  "password": "$6$4M/5LmG7b13r0cdE$6zb.i6wJ3pAQHA2MRHkKg0t8bgSYb2IeqiIU115t.NugwW6VXifE0VKI5n2BQUNwdeDMUzaX82TmhuVVgC0Gx1",
+                  "type": "addAppPassword"
+                }
+              ],
+              "schema": {
+                "items": {
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "password": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "details": "Fallback administrator accounts do not support 2FA or AppPasswords",
+                  "error": "other",
+                  "reason": null
+                },
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "type": "string"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "reason": {
+                      "nullable": true,
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "You have to authenticate first.",
+                  "status": 401,
+                  "title": "Unauthorized",
+                  "type": "about:blank"
+                },
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "number"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Update Account Authentication Settings"
+      }
+    },
+    "/account/crypto": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "type": "disabled"
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Obtain Encryption-at-Rest Settings"
+      },
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "algo": "Aes256",
+                "certs": "-----BEGIN PGP PUBLIC KEY BLOCK-----\n\nxsFNBGTGHwkBEADRB5EEtfsnUwgF2ZRg6h1fp2E8LNhv4lb9AWersI8KNFoWM6qx\n Bk/MfEpgILSPdW3g7PWHOxPV/hxjtStFHfbU/Ye5VvfbkU49faIPiw1V3MQJJ171\n cN6kgMnABfdixNiutDkHP4f34ABrEqexX2myOP+btxL24gI/N9UpOD5PiKTyKR7i\n GwNpi+O022rs/KvjlWR7iSJ4vk7bGFfTNHvWI6dZworey1tZoTIZ0CgvgMeB/F1q\n OOa0FvrJdNYR227RpHmICqFqTptNZ2EfdkJ6QUXW7bZ9dWgL36ds9QPJOGcG3c5i\n JebeX5YdJnniBefiWjfZElcqh/N6SqVuEwoTLyMCnMZ6gjNMn6tddwPH24kavZhT\n p6+vhTHmyq8XBqK/XEt9r+clSfg2hi5s7GO7hQV+W26xRjX7sQJY41PfzkgYJ0BM\n 6+w09X1ZO/iMjEp44t2rd3xSudwGYhlbazXbdB+OJaa3RtyjOAeFgY8OyNlODx3V\n xXLtF+104HGSL7nkpBsu6LLighSgEEF2Vok43grr0omyb1NPhWoAZhM8sT5iv5gW\n fKvB1O13c+hDc/iGTAvcrtdLLnF2Cs+6HD7r7zPPM4L6DrD1+oQt510H/oOEE5NZ\n wIS9CmBf0txqwk7n1U5V95lonaCK9nfoKeQ1fKl/tu01dCeERRbMXG2nCQARAQAB\n zRtKb2huIERvZSA8am9obkBleGFtcGxlLm9yZz7CwYcEEwEIADEWIQQWwx1eM+Aa\n o8okGzL45grMTSggxQUCZMYfCQIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEPjmCsxN\n KCDFWP4QAI3eS5nPxmU0AC9/h8jeKNgjgpENroNQZKeWZQ8x4PfncDRkcbsJfT7Y\n IVZl4zw6gFKY5EoB1s1KkYJxPgYsqicmKNiR7Tnzabb3mzomU48FKaIyVCBzFUnJ\n YMroL/rm7QhoW2WWLvT+CPCPway/tA3By8Be/YOjhavJ8mf1W3rPzt87/4Vo6erf\n yzL0lN+FQmmhKfT4j42jF4SMSyyC2yzvfC7PT49u+KUKQm/LpQsfKHpwXZ/VI6+X\n GtZjTqsc+uglJYRo69oosImLzieA/ST1ltjmUutZQOSvlQFpDUEFrMej8XZ0qsrf\n 0gP2iwxyl0vkhV8c6wO6CacDHPivvQEHed9H1PNGn3DBfKb7Mq/jado2DapRtJg3\n 2OH0F0HTvQ0uNKl30xMUcwGQB0cKOlaFtksZT1LsosQPhtPLpFy1TuWaXOInpQLq\n JmNVcTbydOsCKq0mb6bgGcvhElC1q39tclKP3rOEDOnJ8hE6wYNaMGrt6WSKr3Tt\n h52M6KwTXOuMAecMvpDBSS3UFEVQ+T5puzInDTkjINxmj23ip+swA1x3HH2IgNrO\n VJ7O20oEf0+qC47R5rTRUxrvh/U0U3DRE5xt2J2T3xetFDT2mnQv0jcyMg/UlXXv\n GpGVfwNkvN0Cxmb1tFiBNLKCcPVizxq4MLrwx+MVfQBaRCwjJrUszsFNBGTGHwoB\n EACr5lA+j5pH0Er6Q76btbS4q9JgNjDNrjKJwX9brdBY1oXIUeBqCW9ekoqDTFpn\n xA5EFGJvPO++/0ZCa+zXE4IAcXS9+I9HVBouenPYBLETnXK0Phws+OCLoe0cAIvG\n e9Xo9VrHcGXCs9tJruVSAW3NF04YejHmnHNfEuD8mbaUdxVn5zc23w/2gLaY/ABL\n ZfNV8XZw0jBVBm3YXS3Ob3uIO+RvsNqBgnhGYN/C51QI9hdxXWUDlD1vdRacXmcI\n LDCYC3w6u8caxL0ktXTS4zwN+hEu7jHxBNiKcovCeIF5VZ5NcPpp6+6Y+vNdmmXw\n +lWNwAzj3ah6iu+y25LKSsz+7IkCh5liOwwYohO+YI7SjtTD+gL9HiHYAIO+PtBh\n 7GudmUwFoARu/q54hE4ThpzkeOzJzPqGkM/CzmwdKKM3u81ze+72ptJOqVKbFEsQ\n 3+RURrIAfyYyeJj4VVCfHNzrRRVpARZc9hJm1AXefxPnDN9dxbikjQgbg5UxrKaJ\n cjVU+go5CH5lg2D1LRGfKqTJtfiWFPjtztNgMp/SeslkhhFXsyJ0RJDcU8VfRBrO\n DBnZvPnZi4nLaWCL1LdHA8Y9EJgSwVOsfdRqL/Xk9qxqgl5R8m8lsNKZN2EYkfMN\n 4Vd+/8UBbmibHYoGIQi7UlNSPthc0XQcRzFen+3H4sg5kQARAQABwsF2BBgBCAAg\n FiEEFsMdXjPgGqPKJBsy+OYKzE0oIMUFAmTGHwsCGwwACgkQ+OYKzE0oIMXn4hAA\n lUWeF7tDdyENsOYyhsbtLIuLipYe6orHFY5m68NNOoLWwqEeTvutJgFeDT4WxYi0\n PJaNQYFPyGVyg7N0hCx5cGwajdnwGpb5zpSNyvG2Yes9I1O/u7+FFrbSwOuo61t1\n scGa8YlgTKoyGc9cwxl5U8krrlEwXTWQ/qF1Gq2wHG23wm1D2d2PXFDRvw3gPxJn\n yWkrx5k26ru1kguM7XFVyRi7B+uG4vdvMlxMBXM3jpH1CJRr82VvzYPv7f05Z5To\n C7XDqHpWKx3+AQvh/ZsSBpBhzK8qaixysMwnawe05rOPydWvsLlnMCGManKVnq9Y\n Wek1P2dwYT9zuroBR5nmrECY+xVWk7vhsDasKsYlQ/LdDyzSL7qh0Vq3DjcoHxLI\n uL7qQ3O0YRcKGfmQibpKdDzvIqA+48Nfh2nDnTxvfuwOxb41zdLTZQftaSXc0Xwd\n HgquBAFbRDr5TyWlUUc8iACowKkk01pEPc8coxPCp6F/hz6kgmebRevzs7sxwrS7\n aUWycSls783JC7WO267DRD30FNx+9S7SY4ECzhDGjLdne6wIoib1L9SFkk1AAKb3\n m2+6BB/HxCXtMqi95pFeCjV99bp+PBqoifx9SlFYZq9qcGDr/jyrdG8V2Wf/HF4n\n K8RIPxB+daAPMLTpj4WBhNquSE6mRQvABEf0GPi2eLA=\n=0TDv\n-----END PGP PUBLIC KEY BLOCK-----\n\n\n",
+                "type": "pGP"
+              },
+              "schema": {
+                "properties": {
+                  "algo": {
+                    "type": "string"
+                  },
+                  "certs": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": 1
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "type": "number"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Update Encryption-at-Rest Settings"
+      }
+    },
+    "/dkim": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "algorithm": "Ed25519",
+                "domain": "example.org",
+                "id": null,
+                "selector": null
+              },
+              "schema": {
+                "properties": {
+                  "algorithm": {
+                    "type": "string"
+                  },
+                  "domain": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "nullable": true,
+                    "type": "object"
+                  },
+                  "selector": {
+                    "nullable": true,
+                    "type": "object"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": null
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "nullable": true,
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Create DKIM Signature"
+      }
+    },
+    "/dns/records/{domain}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "domain",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "content": "10 mx.fr.email.",
+                      "name": "example.org.",
+                      "type": "MX"
+                    },
+                    {
+                      "content": "mx.fr.email.",
+                      "name": "mail.example.org.",
+                      "type": "CNAME"
+                    },
+                    {
+                      "content": "v=DKIM1; k=ed25519; h=sha256; p=82LqzMGRHEBI2HGDogjojWGz+Crrv0TAi8pcaOBd1vw=",
+                      "name": "202501e._domainkey.example.org.",
+                      "type": "TXT"
+                    },
+                    {
+                      "content": "v=DKIM1; k=rsa; h=sha256; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAu1qtCbIlrZffIqm7gHqpihPUlxOq1zD6K3j1RO/enhkZRp5dEdCqcLbyFk5d+rqRsVIWwUZiU4HXHWqMTN1hlKojUlzmU1JYtlHRMwtM5vN4mzG4x1KA0i8ZHxkahE8ITsP+kPByDF9x0vAySHXpyErNXq3BeFyu/VW+6X+fmUW6x39PfWq7kQQTcwU0Ogo447oJfmAX9H4Z+/cD5WJVNiLgvLY6faVgoXm0mJJjRU5xoEStXoUcKwrwbl7G3K7JfxtmWsgEn97auV6v4he2LRRfTxbY9smkqUtcJs61E9iyyYroJv0iRda2pv71qg8e4wTb2sqBloZv/F2FZQhM+wIDAQAB",
+                      "name": "202501r._domainkey.example.org.",
+                      "type": "TXT"
+                    },
+                    {
+                      "content": "v=spf1 mx ra=postmaster -all",
+                      "name": "example.org.",
+                      "type": "TXT"
+                    },
+                    {
+                      "content": "0 1 443 mx.fr.email.",
+                      "name": "_jmap._tcp.example.org.",
+                      "type": "SRV"
+                    },
+                    {
+                      "content": "0 1 993 mx.fr.email.",
+                      "name": "_imaps._tcp.example.org.",
+                      "type": "SRV"
+                    },
+                    {
+                      "content": "0 1 143 mx.fr.email.",
+                      "name": "_imap._tcp.example.org.",
+                      "type": "SRV"
+                    },
+                    {
+                      "content": "0 1 1143 mx.fr.email.",
+                      "name": "_imap._tcp.example.org.",
+                      "type": "SRV"
+                    },
+                    {
+                      "content": "0 1 995 mx.fr.email.",
+                      "name": "_pop3s._tcp.example.org.",
+                      "type": "SRV"
+                    }
+                  ]
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "properties": {
+                          "content": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Obtain DNS Records for Domain"
+      }
+    },
+    "/logs": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "items": [
+                      {
+                        "details": "listenerId = \"http\", localPort = 1443, remoteIp = ::1, remotePort = 57223, contents = \"\", size = 0",
+                        "event": "HTTP request body",
+                        "event_id": "http.request-body",
+                        "level": "TRACE",
+                        "timestamp": "2025-01-05T14:06:29Z"
+                      },
+                      {
+                        "details": "elapsed = 0ms, total = 2",
+                        "event": "Write batch operation",
+                        "event_id": "store.data-write",
+                        "level": "TRACE",
+                        "timestamp": "2025-01-05T14:06:29Z"
+                      },
+                      {
+                        "details": "listenerId = \"http\", localPort = 1443, remoteIp = ::1, remotePort = 57223, id = \"server.http.allowed-endpoint\", result = \"Integer(200)\"",
+                        "event": "Expression evaluation result",
+                        "event_id": "eval.result",
+                        "level": "TRACE",
+                        "timestamp": "2025-01-05T14:06:29Z"
+                      },
+                      {
+                        "details": "listenerId = \"http\", localPort = 1443, remoteIp = ::1, remotePort = 57223, url = \"/api/logs?page=1&limit=50&\"",
+                        "event": "HTTP request URL",
+                        "event_id": "http.request-url",
+                        "level": "DEBUG",
+                        "timestamp": "2025-01-05T14:06:29Z"
+                      },
+                      {
+                        "details": "listenerId = \"http\", localPort = 1443, remoteIp = ::1, remotePort = 57223, contents = \"{\"error\":\"unsupported\",\"details\":\"No tracing store has been configured\"}\", code = 200, size = 72",
+                        "event": "HTTP response body",
+                        "event_id": "http.response-body",
+                        "level": "TRACE",
+                        "timestamp": "2025-01-05T14:06:23Z"
+                      },
+                      {
+                        "details": "listenerId = \"http\", localPort = 1443, remoteIp = ::1, remotePort = 57223, details = No tracing store has been configured",
+                        "event": "Management operation not supported",
+                        "event_id": "manage.not-supported",
+                        "level": "DEBUG",
+                        "timestamp": "2025-01-05T14:06:23Z"
+                      },
+                      {
+                        "details": "listenerId = \"http\", localPort = 1443, remoteIp = ::1, remotePort = 57223, contents = \"\", size = 0",
+                        "event": "HTTP request body",
+                        "event_id": "http.request-body",
+                        "level": "TRACE",
+                        "timestamp": "2025-01-05T14:06:23Z"
+                      },
+                      {
+                        "details": "elapsed = 0ms, total = 2",
+                        "event": "Write batch operation",
+                        "event_id": "store.data-write",
+                        "level": "TRACE",
+                        "timestamp": "2025-01-05T14:06:23Z"
+                      },
+                      {
+                        "details": "listenerId = \"http\", localPort = 1443, remoteIp = ::1, remotePort = 57223, id = \"server.http.allowed-endpoint\", result = \"Integer(200)\"",
+                        "event": "Expression evaluation result",
+                        "event_id": "eval.result",
+                        "level": "TRACE",
+                        "timestamp": "2025-01-05T14:06:23Z"
+                      },
+                      {
+                        "details": "listenerId = \"http\", localPort = 1443, remoteIp = ::1, remotePort = 57223, url = \"/api/telemetry/traces?page=1&type=delivery.attempt-start&limit=10&values=1&\"",
+                        "event": "HTTP request URL",
+                        "event_id": "http.request-url",
+                        "level": "DEBUG",
+                        "timestamp": "2025-01-05T14:06:23Z"
+                      }
+                    ],
+                    "total": 100
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "items": {
+                          "items": {
+                            "properties": {
+                              "details": {
+                                "type": "string"
+                              },
+                              "event": {
+                                "type": "string"
+                              },
+                              "event_id": {
+                                "type": "string"
+                              },
+                              "level": {
+                                "type": "string"
+                              },
+                              "timestamp": {
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "total": {
+                          "type": "number"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Quere Log Files"
+      }
+    },
+    "/oauth": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "client_id": "webadmin",
+                "nonce": "ttsaXca3qx",
+                "redirect_uri": "stalwart://auth",
+                "type": "code"
+              },
+              "schema": {
+                "properties": {
+                  "client_id": {
+                    "type": "string"
+                  },
+                  "nonce": {
+                    "type": "string"
+                  },
+                  "redirect_uri": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "code": "4YmRFLu9Df1t4JO7Iffnuney4B8tVLAxjimdRxEg",
+                    "isEnterprise": true,
+                    "permissions": [
+                      "webadmin-update",
+                      "spam-filter-update",
+                      "dkim-signature-get",
+                      "dkim-signature-create",
+                      "undelete",
+                      "fts-reindex",
+                      "purge-account",
+                      "purge-in-memory-store",
+                      "purge-data-store",
+                      "purge-blob-store"
+                    ],
+                    "version": "0.11.0"
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "isEnterprise": {
+                          "type": "boolean"
+                        },
+                        "permissions": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "version": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "You have to authenticate first.",
+                  "status": 401,
+                  "title": "Unauthorized",
+                  "type": "about:blank"
+                },
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "number"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Obtain OAuth token"
+      }
+    },
+    "/principal": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "types",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "items": [],
+                    "total": 0
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "items": {
+                          "items": {},
+                          "type": "array"
+                        },
+                        "total": {
+                          "type": "number"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "List Principals"
+      },
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "description": "Example domain",
+                "disabledPermissions": [],
+                "emails": [],
+                "enabledPermissions": [],
+                "externalMembers": [],
+                "lists": [],
+                "memberOf": [],
+                "members": [],
+                "name": "example.org",
+                "quota": 0,
+                "roles": [],
+                "secrets": [],
+                "type": "domain",
+                "urls": []
+              },
+              "schema": {
+                "properties": {
+                  "description": {
+                    "type": "string"
+                  },
+                  "disabledPermissions": {
+                    "items": {},
+                    "type": "array"
+                  },
+                  "emails": {
+                    "items": {},
+                    "type": "array"
+                  },
+                  "enabledPermissions": {
+                    "items": {},
+                    "type": "array"
+                  },
+                  "externalMembers": {
+                    "items": {},
+                    "type": "array"
+                  },
+                  "lists": {
+                    "items": {},
+                    "type": "array"
+                  },
+                  "memberOf": {
+                    "items": {},
+                    "type": "array"
+                  },
+                  "members": {
+                    "items": {},
+                    "type": "array"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "quota": {
+                    "type": "number"
+                  },
+                  "roles": {
+                    "items": {},
+                    "type": "array"
+                  },
+                  "secrets": {
+                    "items": {},
+                    "type": "array"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "urls": {
+                    "items": {},
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": 50
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "type": "number"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Create Principal"
+      }
+    },
+    "/principal/{principal_id}": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "principal_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": null
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "nullable": true,
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Delete Principal"
+      },
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "principal_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "description": "Jane Doe",
+                    "emails": "jane@example.org",
+                    "id": 90,
+                    "lists": [
+                      "all"
+                    ],
+                    "name": "jane",
+                    "quota": 0,
+                    "roles": [
+                      "user"
+                    ],
+                    "secrets": "$6$ONjGT6nQtmPNaxw0$NNF5DXtPfOay2mfVnPJ0uQ77C.L3LNxXO/QMyphP/DzpODqbDBBGd4/gCnckYPQj3st6pqwY8/KeBsCJ.oe1Y1",
+                    "type": "individual"
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "description": {
+                          "type": "string"
+                        },
+                        "emails": {
+                          "type": "string"
+                        },
+                        "id": {
+                          "type": "number"
+                        },
+                        "lists": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "quota": {
+                          "type": "number"
+                        },
+                        "roles": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "secrets": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Fetch Principal"
+      },
+      "patch": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "principal_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": [
+                {
+                  "action": "set",
+                  "field": "name",
+                  "value": "jane.doe"
+                },
+                {
+                  "action": "set",
+                  "field": "description",
+                  "value": "Jane Mary Doe"
+                },
+                {
+                  "action": "addItem",
+                  "field": "emails",
+                  "value": "jane-doe@example.org"
+                },
+                {
+                  "action": "removeItem",
+                  "field": "emails",
+                  "value": "jane@example.org"
+                }
+              ],
+              "schema": {
+                "items": {
+                  "properties": {
+                    "action": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": null
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "nullable": true,
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Update Principal"
+      }
+    },
+    "/queue/messages": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "text",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": true
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Delete Queued Messages"
+      },
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "max-total",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "values",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "items": [],
+                    "status": true,
+                    "total": 0
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "items": {
+                          "items": {},
+                          "type": "array"
+                        },
+                        "status": {
+                          "type": "boolean"
+                        },
+                        "total": {
+                          "type": "number"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "List Queued Messages"
+      },
+      "patch": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "filter",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": true
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Reschedule Queued Messages"
+      }
+    },
+    "/queue/messages/{message_id}": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "message_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": true
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Cancel Delivery of Queued Message"
+      },
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "message_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "blob_hash": "ykrZ_KghvdG2AdjH4AZajkSvZvcsxP_oI2HEZvw-tS0",
+                    "created": "2025-01-05T14:33:15Z",
+                    "domains": [
+                      {
+                        "expires": "2025-01-10T14:33:15Z",
+                        "name": "example.org",
+                        "next_notify": "2025-01-06T14:33:15Z",
+                        "next_retry": "2025-01-05T14:33:15Z",
+                        "recipients": [
+                          {
+                            "address": "john@example.org",
+                            "status": "scheduled"
+                          }
+                        ],
+                        "retry_num": 0,
+                        "status": "scheduled"
+                      }
+                    ],
+                    "id": 217700302698266624,
+                    "return_path": "pepe@pepe.com",
+                    "size": 1451
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "blob_hash": {
+                          "type": "string"
+                        },
+                        "created": {
+                          "type": "string"
+                        },
+                        "domains": {
+                          "items": {
+                            "properties": {
+                              "expires": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "next_notify": {
+                                "type": "string"
+                              },
+                              "next_retry": {
+                                "type": "string"
+                              },
+                              "recipients": {
+                                "items": {
+                                  "properties": {
+                                    "address": {
+                                      "type": "string"
+                                    },
+                                    "status": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "retry_num": {
+                                "type": "number"
+                              },
+                              "status": {
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "id": {
+                          "type": "number"
+                        },
+                        "return_path": {
+                          "type": "string"
+                        },
+                        "size": {
+                          "type": "number"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "The requested resource does not exist on this server.",
+                  "status": 404,
+                  "title": "Not Found",
+                  "type": "about:blank"
+                },
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "number"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Obtain Queued Message Details"
+      },
+      "patch": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "message_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": true
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Reschedule Delivery of Queued Message"
+      }
+    },
+    "/queue/reports": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "max-total",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "items": [],
+                    "total": 0
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "items": {
+                          "items": {},
+                          "type": "array"
+                        },
+                        "total": {
+                          "type": "number"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "List Queued Reports"
+      }
+    },
+    "/queue/status": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": true
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Obtain Queue Status"
+      }
+    },
+    "/queue/status/start": {
+      "patch": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": false
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Resume Queue Processing"
+      }
+    },
+    "/queue/status/stop": {
+      "patch": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": true
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Stop Queue Processing"
+      }
+    },
+    "/reload": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "dry-run",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "errors": {},
+                    "warnings": {}
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "errors": {
+                          "properties": {},
+                          "type": "object"
+                        },
+                        "warnings": {
+                          "properties": {},
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Reload Settings"
+      }
+    },
+    "/reload/": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "errors": {},
+                    "warnings": {}
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "errors": {
+                          "properties": {},
+                          "type": "object"
+                        },
+                        "warnings": {
+                          "properties": {},
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Reload Settings"
+      }
+    },
+    "/reports/arf": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "max-total",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "items": [],
+                    "total": 0
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "items": {
+                          "items": {},
+                          "type": "array"
+                        },
+                        "total": {
+                          "type": "number"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "List Incoming ARF Reports"
+      }
+    },
+    "/reports/dmarc": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "max-total",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "items": [],
+                    "total": 0
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "items": {
+                          "items": {},
+                          "type": "array"
+                        },
+                        "total": {
+                          "type": "number"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "List Incoming DMARC Reports"
+      }
+    },
+    "/reports/tls": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "max-total",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "items": [],
+                    "total": 0
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "items": {
+                          "items": {},
+                          "type": "array"
+                        },
+                        "total": {
+                          "type": "number"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "List Incoming TLS Reports"
+      }
+    },
+    "/settings": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": [
+                {
+                  "prefix": "spam-filter.rule.stwt_arc_signed.",
+                  "type": "clear"
+                }
+              ],
+              "schema": {
+                "items": {
+                  "properties": {
+                    "prefix": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": null
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "nullable": true,
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Update Settings"
+      }
+    },
+    "/settings/group": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "suffix",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "prefix",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "items": [
+                      {
+                        "_id": "http",
+                        "bind": "[::]:1443",
+                        "protocol": "http"
+                      },
+                      {
+                        "_id": "https",
+                        "bind": "[::]:443",
+                        "protocol": "http",
+                        "tls.implicit": "true"
+                      },
+                      {
+                        "_id": "imap",
+                        "bind": "[::]:143",
+                        "protocol": "imap"
+                      },
+                      {
+                        "_id": "imapnotls",
+                        "bind": "[::]:1143",
+                        "protocol": "imap",
+                        "proxy.override": "false",
+                        "socket.override": "false",
+                        "tls.enable": "false",
+                        "tls.implicit": "false",
+                        "tls.override": "false"
+                      },
+                      {
+                        "_id": "imaptls",
+                        "bind": "[::]:993",
+                        "protocol": "imap",
+                        "tls.implicit": "true"
+                      },
+                      {
+                        "_id": "pop3",
+                        "bind": "[::]:110",
+                        "protocol": "pop3"
+                      },
+                      {
+                        "_id": "pop3s",
+                        "bind": "[::]:995",
+                        "protocol": "pop3",
+                        "tls.implicit": "true"
+                      },
+                      {
+                        "_id": "sieve",
+                        "bind": "[::]:4190",
+                        "protocol": "managesieve"
+                      },
+                      {
+                        "_id": "smtp",
+                        "bind": "[::]:25",
+                        "protocol": "smtp"
+                      },
+                      {
+                        "_id": "submission",
+                        "bind": "[::]:587",
+                        "protocol": "smtp"
+                      }
+                    ],
+                    "total": 11
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "items": {
+                          "items": {
+                            "properties": {
+                              "_id": {
+                                "type": "string"
+                              },
+                              "bind": {
+                                "type": "string"
+                              },
+                              "protocol": {
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "total": {
+                          "type": "number"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "List Settings by Group"
+      }
+    },
+    "/settings/keys": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "prefixes",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "keys",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "lookup.default.hostname": "mx.fr.email"
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "lookup.default.hostname": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "List Settings by Key"
+      }
+    },
+    "/settings/list": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "prefix",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "items": {
+                      "enable": "true",
+                      "format": "list",
+                      "limits.entries": "100000",
+                      "limits.entry-size": "512",
+                      "limits.size": "104857600",
+                      "refresh": "12h",
+                      "retry": "1h",
+                      "timeout": "30s",
+                      "url": "https://openphish.com/feed.txt"
+                    },
+                    "total": 9
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "items": {
+                          "properties": {
+                            "enable": {
+                              "type": "string"
+                            },
+                            "format": {
+                              "type": "string"
+                            },
+                            "limits.entries": {
+                              "type": "string"
+                            },
+                            "limits.entry-size": {
+                              "type": "string"
+                            },
+                            "limits.size": {
+                              "type": "string"
+                            },
+                            "refresh": {
+                              "type": "string"
+                            },
+                            "retry": {
+                              "type": "string"
+                            },
+                            "timeout": {
+                              "type": "string"
+                            },
+                            "url": {
+                              "type": "string"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        "total": {
+                          "type": "number"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "List Settings"
+      }
+    },
+    "/spam-filter/classify": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "authenticatedAs": null,
+                "ehloDomain": "foo.org",
+                "envFrom": "bill@foo.org",
+                "envFromFlags": 0,
+                "envRcptTo": [
+                  "john@example.org"
+                ],
+                "isTls": true,
+                "message": "From: john@example.org\nTo: list@example.org\nSubject: Testing, please ignore\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: 8bit\n\nTesting 1, 2, 3\n",
+                "remoteIp": "8.8.8.8"
+              },
+              "schema": {
+                "properties": {
+                  "authenticatedAs": {
+                    "nullable": true,
+                    "type": "object"
+                  },
+                  "ehloDomain": {
+                    "type": "string"
+                  },
+                  "envFrom": {
+                    "type": "string"
+                  },
+                  "envFromFlags": {
+                    "type": "number"
+                  },
+                  "envRcptTo": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "isTls": {
+                    "type": "boolean"
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "remoteIp": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "disposition": {
+                      "action": "allow",
+                      "value": "X-Spam-Result: ARC_NA (0.00),\r\n\tDKIM_NA (0.00),\r\n \tFROM_NEQ_ENV_FROM (0.00),\r\n\tFROM_NO_DN (0.00),\r\n\tRBL_SENDERSCORE_REPUT_BLOCKED (0.00),\r\n\tRCPT_COUNT_ONE (0.00),\r\n\tRCVD_TLS_LAST (0.00),\r \n\tSINGLE_SHORT_PART (0.00),\r\n\tSPF_NA (0.00),\r\n\tTO_DN_NONE (0.00),\r\n\tTO_DOM_EQ_FROM_DOM (0.00),\r\n\tRCVD_COUNT_ZERO (0.10),\r\n\tFORGED_SENDER (0.30),\r\n\tHELO_NORES_A_OR_MX (0.30),\r \n\tAUTH_NA (1.00),\r\n\tDMARC_NA (1.00),\r\n\tHELO_IPREV_MISMATCH (1.00),\r\n\tMISSING_DATE (1.00),\r\n\tFROMHOST_NORES_A_OR_MX (1.50),\r\n\tFORGED_RECIPIENTS (2.00),\r\n\tMISSING_MIME_VERSION (2.00),\r\n\tMISSING_MID (2.50)\r\nX-Spam-Status: Yes, score=12.70\r\n"
+                    },
+                    "score": 12.7,
+                    "tags": {
+                      "ARC_NA": {
+                        "action": "allow",
+                        "value": 0.0
+                      },
+                      "AUTH_NA": {
+                        "action": "allow",
+                        "value": 1.0
+                      },
+                      "DKIM_NA": {
+                        "action": "allow",
+                        "value": 0.0
+                      },
+                      "DMARC_NA": {
+                        "action": "allow",
+                        "value": 1.0
+                      },
+                      "FORGED_RECIPIENTS": {
+                        "action": "allow",
+                        "value": 2.0
+                      },
+                      "FORGED_SENDER": {
+                        "action": "allow",
+                        "value": 0.3
+                      },
+                      "FROMHOST_NORES_A_OR_MX": {
+                        "action": "allow",
+                        "value": 1.5
+                      },
+                      "FROM_NEQ_ENV_FROM": {
+                        "action": "allow",
+                        "value": 0.0
+                      },
+                      "FROM_NO_DN": {
+                        "action": "allow",
+                        "value": 0.0
+                      },
+                      "HELO_IPREV_MISMATCH": {
+                        "action": "allow",
+                        "value": 1.0
+                      },
+                      "HELO_NORES_A_OR_MX": {
+                        "action": "allow",
+                        "value": 0.3
+                      },
+                      "MISSING_DATE": {
+                        "action": "allow",
+                        "value": 1.0
+                      },
+                      "MISSING_MID": {
+                        "action": "allow",
+                        "value": 2.5
+                      },
+                      "MISSING_MIME_VERSION": {
+                        "action": "allow",
+                        "value": 2.0
+                      },
+                      "RBL_SENDERSCORE_REPUT_BLOCKED": {
+                        "action": "allow",
+                        "value": 0.0
+                      },
+                      "RCPT_COUNT_ONE": {
+                        "action": "allow",
+                        "value": 0.0
+                      },
+                      "RCVD_COUNT_ZERO": {
+                        "action": "allow",
+                        "value": 0.1
+                      },
+                      "RCVD_TLS_LAST": {
+                        "action": "allow",
+                        "value": 0.0
+                      },
+                      "SINGLE_SHORT_PART": {
+                        "action": "allow",
+                        "value": 0.0
+                      },
+                      "SOURCE_ASN_15169": {
+                        "action": "allow",
+                        "value": 0.0
+                      },
+                      "SOURCE_COUNTRY_US": {
+                        "action": "allow",
+                        "value": 0.0
+                      },
+                      "SPF_NA": {
+                        "action": "allow",
+                        "value": 0.0
+                      },
+                      "TO_DN_NONE": {
+                        "action": "allow",
+                        "value": 0.0
+                      },
+                      "TO_DOM_EQ_FROM_DOM": {
+                        "action": "allow",
+                        "value": 0.0
+                      },
+                      "X_HDR_CONTENT_TRANSFER_ENCODING": {
+                        "action": "allow",
+                        "value": 0.0
+                      },
+                      "X_HDR_CONTENT_TYPE": {
+                        "action": "allow",
+                        "value": 0.0
+                      },
+                      "X_HDR_FROM": {
+                        "action": "allow",
+                        "value": 0.0
+                      },
+                      "X_HDR_SUBJECT": {
+                        "action": "allow",
+                        "value": 0.0
+                      },
+                      "X_HDR_TO": {
+                        "action": "allow",
+                        "value": 0.0
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "disposition": {
+                          "properties": {
+                            "action": {
+                              "type": "string"
+                            },
+                            "value": {
+                              "type": "string"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        "score": {
+                          "type": "number"
+                        },
+                        "tags": {
+                          "properties": {
+                            "ARC_NA": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "AUTH_NA": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "DKIM_NA": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "DMARC_NA": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "FORGED_RECIPIENTS": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "FORGED_SENDER": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "FROMHOST_NORES_A_OR_MX": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "FROM_NEQ_ENV_FROM": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "FROM_NO_DN": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "HELO_IPREV_MISMATCH": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "HELO_NORES_A_OR_MX": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "MISSING_DATE": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "MISSING_MID": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "MISSING_MIME_VERSION": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "RBL_SENDERSCORE_REPUT_BLOCKED": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "RCPT_COUNT_ONE": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "RCVD_COUNT_ZERO": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "RCVD_TLS_LAST": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "SINGLE_SHORT_PART": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "SOURCE_ASN_15169": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "SOURCE_COUNTRY_US": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "SPF_NA": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "TO_DN_NONE": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "TO_DOM_EQ_FROM_DOM": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "X_HDR_CONTENT_TRANSFER_ENCODING": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "X_HDR_CONTENT_TYPE": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "X_HDR_FROM": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "X_HDR_SUBJECT": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "X_HDR_TO": {
+                              "properties": {
+                                "action": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            }
+                          },
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Test Spam Filter Classification"
+      }
+    },
+    "/spam-filter/train/ham": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "example": {
+                "From: john@example.org\nTo: list@example.org\nSubject: Testing, please ignore\nContent-Type: text/plain; charset": "\"utf-8\"\nContent-Transfer-Encoding: 8bit\n\nTesting 1, 2, 3\n"
+              },
+              "schema": {
+                "properties": {
+                  "From: john@example.org\nTo: list@example.org\nSubject: Testing, please ignore\nContent-Type: text/plain; charset": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": null
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "nullable": true,
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Train Spam Filter as Ham"
+      }
+    },
+    "/spam-filter/train/ham/{account_id}": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "account_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "example": {
+                "From: john@example.org\nTo: list@example.org\nSubject: Testing, please ignore\nContent-Type: text/plain; charset": "\"utf-8\"\nContent-Transfer-Encoding: 8bit\n\nTesting 1, 2, 3\n"
+              },
+              "schema": {
+                "properties": {
+                  "From: john@example.org\nTo: list@example.org\nSubject: Testing, please ignore\nContent-Type: text/plain; charset": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": null
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "nullable": true,
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Train Account's Spam Filter as Ham"
+      }
+    },
+    "/spam-filter/train/spam": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "example": {
+                "From: john@example.org\nTo: list@example.org\nSubject: Testing, please ignore\nContent-Type: text/plain; charset": "\"utf-8\"\nContent-Transfer-Encoding: 8bit\n\nTesting 1, 2, 3\n"
+              },
+              "schema": {
+                "properties": {
+                  "From: john@example.org\nTo: list@example.org\nSubject: Testing, please ignore\nContent-Type: text/plain; charset": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": null
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "nullable": true,
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Train Spam Filter as Spam"
+      }
+    },
+    "/spam-filter/train/spam/{account_id}": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "account_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "example": {
+                "From: john@example.org\nTo: list@example.org\nSubject: Testing, please ignore\nContent-Type: text/plain; charset": "\"utf-8\"\nContent-Transfer-Encoding: 8bit\n\nTesting 1, 2, 3\n"
+              },
+              "schema": {
+                "properties": {
+                  "From: john@example.org\nTo: list@example.org\nSubject: Testing, please ignore\nContent-Type: text/plain; charset": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": null
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "nullable": true,
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Train Account's Spam Filter as Spam"
+      }
+    },
+    "/store/blobs/{blob_id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "blob_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {},
+            "description": "OK"
+          }
+        },
+        "summary": "Fetch Blob by ID"
+      }
+    },
+    "/store/purge/account": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": null
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "nullable": true,
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Purge All Accounts"
+      }
+    },
+    "/store/purge/account/{account_id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "account_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": null
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "nullable": true,
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Purge Account"
+      }
+    },
+    "/store/purge/blob": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": null
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "nullable": true,
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Purge Blob Store"
+      }
+    },
+    "/store/purge/data": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": null
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "nullable": true,
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Purge Data Store"
+      }
+    },
+    "/store/purge/in-memory": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": null
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "nullable": true,
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Purge In-Memory Store"
+      }
+    },
+    "/store/purge/in-memory/default/bayes-account/{account_id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "account_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": null
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "nullable": true,
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Delete Bayes Model for Account"
+      }
+    },
+    "/store/purge/in-memory/default/bayes-global": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": null
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "nullable": true,
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Delete Global Bayes Model"
+      }
+    },
+    "/store/reindex": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": null
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "nullable": true,
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Request FTS Reindex"
+      }
+    },
+    "/store/uids/{account_id}": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "account_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    0,
+                    0
+                  ]
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "type": "number"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Reset IMAP UIDs for Account"
+      }
+    },
+    "/store/undelete/{account_id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "account_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "items": [],
+                    "total": 0
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "items": {
+                          "items": {},
+                          "type": "array"
+                        },
+                        "total": {
+                          "type": "number"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "List Deleted Messages"
+      },
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "account_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": [
+                {
+                  "cancelDeletion": "2025-02-04T14:50:13Z",
+                  "collection": "email",
+                  "hash": "9pDYGrkDlLYuBNl062qhi0wStnDYyq4ZWalnj2vXbLY",
+                  "restoreTime": "2025-01-05T14:50:13Z"
+                }
+              ],
+              "schema": {
+                "items": {
+                  "properties": {
+                    "cancelDeletion": {
+                      "type": "string"
+                    },
+                    "collection": {
+                      "type": "string"
+                    },
+                    "hash": {
+                      "type": "string"
+                    },
+                    "restoreTime": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "type": "success"
+                    }
+                  ]
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "properties": {
+                          "type": {
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Undelete Messages"
+      }
+    },
+    "/telemetry/live/metrics-token": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": "2GO4RahIkSAms6S00R9BRsroo97ZdYTz4QVxFCOwGrGkr7zguP0AVyTMA/iha3Vz/////w8DhZi1+ALBmLX4AndlYg=="
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Obtain Metrics Telemetry token"
+      }
+    },
+    "/telemetry/live/tracing-token": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": "VLxkixOwgDF8Frj0wi8kPhx3SpzKqtsDvbo25wgKw2tBIz/O8La0dwioQw9pN11c/////w8Ctau1+ALxq7X4AndlYg=="
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Request a Tracing Token"
+      }
+    },
+    "/telemetry/metrics": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "details": "No metrics store has been defined",
+                  "error": "other",
+                  "reason": "You need to configure a metrics store in order to use this feature."
+                },
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "type": "string"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Fetch Telemetry Metrics"
+      }
+    },
+    "/telemetry/metrics/live": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "metrics",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "interval",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "token",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {},
+            "description": "OK"
+          }
+        },
+        "summary": "Live Metrics"
+      }
+    },
+    "/telemetry/trace/{trace_id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "trace_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "createdAt": "2025-01-05T14:34:50Z",
+                      "data": {
+                        "listenerId": "smtp",
+                        "localPort": 25,
+                        "remoteIp": "::1",
+                        "remotePort": 57513
+                      },
+                      "details": "A new SMTP connection was started",
+                      "text": "SMTP connection started",
+                      "type": "smtp.connection-start"
+                    },
+                    {
+                      "createdAt": "2025-01-05T14:34:50Z",
+                      "data": {
+                        "domain": "test.eml"
+                      },
+                      "details": "The remote server sent an EHLO command",
+                      "text": "SMTP EHLO command",
+                      "type": "smtp.ehlo"
+                    },
+                    {
+                      "createdAt": "2025-01-05T14:34:50Z",
+                      "data": {
+                        "domain": "test.eml",
+                        "elapsed": 24,
+                        "result": {
+                          "data": {},
+                          "details": "No SPF record was found",
+                          "text": "No SPF record",
+                          "type": "spf.none"
+                        }
+                      },
+                      "details": "EHLO identity failed SPF check",
+                      "text": "SPF EHLO check failed",
+                      "type": "smtp.spf-ehlo-fail"
+                    },
+                    {
+                      "createdAt": "2025-01-05T14:34:50Z",
+                      "data": {
+                        "domain": "test.eml",
+                        "elapsed": 0,
+                        "result": {
+                          "data": {
+                            "details": [
+                              "localhost."
+                            ]
+                          },
+                          "details": "The IPREV check has passed",
+                          "text": "IPREV check passed",
+                          "type": "iprev.pass"
+                        }
+                      },
+                      "details": "Reverse IP check passed",
+                      "text": "IPREV check passed",
+                      "type": "smtp.iprev-pass"
+                    },
+                    {
+                      "createdAt": "2025-01-05T14:34:50Z",
+                      "data": {
+                        "domain": "test.eml",
+                        "elapsed": 18,
+                        "from": "pepe@pepe.com",
+                        "result": {
+                          "data": {},
+                          "details": "No SPF record was found",
+                          "text": "No SPF record",
+                          "type": "spf.none"
+                        }
+                      },
+                      "details": "MAIL FROM identity failed SPF check",
+                      "text": "SPF From check failed",
+                      "type": "smtp.spf-from-fail"
+                    },
+                    {
+                      "createdAt": "2025-01-05T14:34:50Z",
+                      "data": {
+                        "from": "pepe@pepe.com"
+                      },
+                      "details": "The remote client sent a MAIL FROM command",
+                      "text": "SMTP MAIL FROM command",
+                      "type": "smtp.mail-from"
+                    },
+                    {
+                      "createdAt": "2025-01-05T14:34:50Z",
+                      "data": {
+                        "to": "john@example.org"
+                      },
+                      "details": "The remote client sent an RCPT TO command",
+                      "text": "SMTP RCPT TO command",
+                      "type": "smtp.rcpt-to"
+                    },
+                    {
+                      "createdAt": "2025-01-05T14:34:50Z",
+                      "data": {
+                        "elapsed": 0,
+                        "result": [],
+                        "strict": false
+                      },
+                      "details": "Failed to verify DKIM signature",
+                      "text": "DKIM verification failed",
+                      "type": "smtp.dkim-fail"
+                    },
+                    {
+                      "createdAt": "2025-01-05T14:34:50Z",
+                      "data": {
+                        "elapsed": 0,
+                        "result": {
+                          "data": {},
+                          "details": "No DKIM signature was found",
+                          "text": "No DKIM signature",
+                          "type": "dkim.none"
+                        },
+                        "strict": false
+                      },
+                      "details": "Successful ARC verification",
+                      "text": "ARC verification passed",
+                      "type": "smtp.arc-pass"
+                    },
+                    {
+                      "createdAt": "2025-01-05T14:34:50Z",
+                      "data": {
+                        "domain": "example.org",
+                        "elapsed": 0,
+                        "policy": "reject",
+                        "result": {
+                          "data": {},
+                          "details": "No DMARC record was found",
+                          "text": "No DMARC record",
+                          "type": "dmarc.none"
+                        },
+                        "strict": false
+                      },
+                      "details": "Failed to verify DMARC policy",
+                      "text": "DMARC check failed",
+                      "type": "smtp.dmarc-fail"
+                    }
+                  ]
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "properties": {
+                          "createdAt": {
+                            "type": "string"
+                          },
+                          "data": {
+                            "properties": {
+                              "listenerId": {
+                                "type": "string"
+                              },
+                              "localPort": {
+                                "type": "number"
+                              },
+                              "remoteIp": {
+                                "type": "string"
+                              },
+                              "remotePort": {
+                                "type": "number"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "details": {
+                            "type": "string"
+                          },
+                          "text": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Obtain Trace Details"
+      }
+    },
+    "/telemetry/traces": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "values",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "details": "No tracing store has been configured",
+                  "error": "unsupported"
+                },
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "type": "string"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "List Stored Traces"
+      }
+    },
+    "/telemetry/traces/live": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "filter",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "token",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {},
+            "description": "OK"
+          }
+        },
+        "summary": "Start Live Tracing"
+      }
+    },
+    "/troubleshoot/delivery/{recipient}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "recipient",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "token",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {},
+            "description": "OK"
+          }
+        },
+        "summary": "Run Delivery Troubleshooting"
+      }
+    },
+    "/troubleshoot/dmarc": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "body": "From: john@example.org\nTo: list@example.org\nSubject: Testing, please ignore\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: 8bit\n\nTesting 1, 2, 3\n",
+                "ehloDomain": "mx.google.com",
+                "mailFrom": "john@google.com",
+                "remoteIp": "8.8.8.8"
+              },
+              "schema": {
+                "properties": {
+                  "body": {
+                    "type": "string"
+                  },
+                  "ehloDomain": {
+                    "type": "string"
+                  },
+                  "mailFrom": {
+                    "type": "string"
+                  },
+                  "remoteIp": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "arcResult": {
+                      "type": "none"
+                    },
+                    "dkimPass": false,
+                    "dkimResults": [],
+                    "dmarcPass": false,
+                    "dmarcPolicy": "reject",
+                    "dmarcResult": {
+                      "type": "none"
+                    },
+                    "elapsed": 200,
+                    "ipRevPtr": [
+                      "dns.google."
+                    ],
+                    "ipRevResult": {
+                      "type": "pass"
+                    },
+                    "spfEhloDomain": "mx.google.com",
+                    "spfEhloResult": {
+                      "type": "none"
+                    },
+                    "spfMailFromDomain": "google.com",
+                    "spfMailFromResult": {
+                      "details": null,
+                      "type": "softFail"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "arcResult": {
+                          "properties": {
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        "dkimPass": {
+                          "type": "boolean"
+                        },
+                        "dkimResults": {
+                          "items": {},
+                          "type": "array"
+                        },
+                        "dmarcPass": {
+                          "type": "boolean"
+                        },
+                        "dmarcPolicy": {
+                          "type": "string"
+                        },
+                        "dmarcResult": {
+                          "properties": {
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        "elapsed": {
+                          "type": "number"
+                        },
+                        "ipRevPtr": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "ipRevResult": {
+                          "properties": {
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        "spfEhloDomain": {
+                          "type": "string"
+                        },
+                        "spfEhloResult": {
+                          "properties": {
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        "spfMailFromDomain": {
+                          "type": "string"
+                        },
+                        "spfMailFromResult": {
+                          "properties": {
+                            "details": {
+                              "nullable": true,
+                              "type": "object"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Run DMARC Troubleshooting"
+      }
+    },
+    "/troubleshoot/token": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": "+bS1rCUcrjoEtl9f7Vz1P6daqVs4nywxa56bHltPIASijRFrj1JrwvHxJCWphPKs/////w8E8p21+AKunrX4AndlYg=="
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Obtain a Troubleshooting Token"
+      }
+    },
+    "/update/spam-filter": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": null
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "nullable": true,
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Update Spam Filter"
+      }
+    },
+    "/update/webadmin": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": null
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "nullable": true,
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Update WebAdmin"
+      }
+    }
+  },
+  "servers": [
+    {
+      "description": "Sample server",
+      "url": "https://mail.example.org/api"
+    }
+  ]
+}

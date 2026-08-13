@@ -10,9 +10,13 @@ MCP server for [Stalwart](https://stalw.art/) mail server.
 
 - **MCP standard:** `/home/ari/src/obsidian_vault/specs/mcp-server.md` — follow it exactly (structure, registry, server dispatch, groups, config, client patterns)
 - **API base:** `{STALWART_URL}/api`, auth: `Authorization: Bearer <token>` (API key) or Basic auth
-- **OpenAPI spec:** https://github.com/stalwartlabs/mail-server/blob/main/api/v1/openapi.yml
+- **API surface:** the management REST API of Stalwart v0.15.x and earlier. Stalwart 0.16
+  removed it in favour of JMAP, so these operations do not apply to 0.16+
+- **OpenAPI spec:** https://github.com/stalwartlabs/stalwart/blob/v0.15.5/api/v1/openapi.yml -
+  vendored at `tests/stalwart-openapi.json` and enforced per operation by
+  `tests/test_swagger_conformance.py`
 - **Docs:** https://stalw.art/docs/api/management/overview/
-- **Health:** `GET /healthz` (200 = running)
+- **Health:** `GET /healthz/live` (200 = running), `GET /healthz/ready` (200 = storage up)
 - **Hosting:** GitHub — CI/CD from `/home/ari/src/vastai-mcp/.github/workflows/build.yml`, enable Pages (Actions source), create `docs/index.html` setup page
 
 ## Config
@@ -75,7 +79,7 @@ Total: 19
 | **Queue** | | |
 | `start_queue()` | `PATCH /queue/status/start` | Resume processing |
 | `stop_queue()` | `PATCH /queue/status/stop` | Pause processing |
-| `reschedule_messages(filter)` | `PATCH /queue/messages` | Bulk reschedule |
+| `reschedule_messages(text)` | `PATCH /queue/messages` | Bulk reschedule. Query: `text` substring-matches sender/recipient (the spec's `filter` is read only by the single-message handler) |
 | `reschedule_message(id)` | `PATCH /queue/messages/{id}` | Single |
 | **Settings** | | |
 | `update_settings(...)` | `POST /settings` | Body: array of `{type, prefix, ...}` |
@@ -91,7 +95,7 @@ Total: 19
 | `restore_deleted_messages(account_id, messages)` | `POST /store/undelete/{account_id}` | Body: `[{hash, collection, restoreTime, cancelDeletion}]` |
 | **Account** | | |
 | `update_encryption(type, algo, certs)` | `POST /account/crypto` | Encryption-at-rest |
-| `update_auth(...)` | `POST /account/auth` | 2FA, app passwords |
+| `update_auth(changes)` | `POST /account/auth` | Body: array of `{type, ...}`. Usable here: `addAppPassword`, `removeAppPassword`. Rejected here: `setPassword`, `enableOtpAuth`, `disableOtpAuth` (the handler requires Basic auth for those and this client only sends Bearer) |
 
 Total: 16
 
