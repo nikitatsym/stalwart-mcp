@@ -66,20 +66,20 @@ def _build_help(group_name: str) -> str:
 
 
 def _dispatch(operation: str, group_name: str, params: dict):
+    """Route an operation call. Fails loud (ValueError) on anything wrong."""
     ops = _group_ops[group_name]
     if operation not in ops:
         if operation in _all_grouped:
             correct = _all_grouped[operation]
-            return {
-                "error": f"{operation} belongs to {correct}. "
-                f"Use {correct}() instead."
-            }
-        return {
-            "error": f"Unknown operation: {operation}. "
-            'Use operation="help" to list available operations.'
-        }
-    fn = ops[operation]
-    return _coerce_call(fn, params)
+            raise ValueError(
+                f"{operation!r} belongs to {correct!r}, not {group_name!r}. "
+                f"Call {correct}(operation={operation!r}, ...) instead."
+            )
+        raise ValueError(
+            f"Unknown operation {operation!r} in {group_name!r}. "
+            "Use operation='help' to list available operations."
+        )
+    return _coerce_call(ops[operation], params)
 
 
 _EXAMPLE_OPERATION = re.compile(r'operation="(\w+)"')

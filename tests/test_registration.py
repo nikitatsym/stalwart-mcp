@@ -60,6 +60,22 @@ def test_every_decorated_op_is_registered_in_its_group():
     assert seen > 0  # the loop actually found tagged ops
 
 
+def test_dispatch_unknown_operation_raises():
+    """Unknown/wrong-group ops raise ValueError (v2 style), never a
+    `{"error": ...}` payload an agent could mistake for success."""
+    from stalwart_mcp.server import _dispatch
+
+    group = next(iter(EXPECTED_GROUPS))
+    with pytest.raises(ValueError, match="Unknown operation 'NoSuchOp'"):
+        _dispatch("NoSuchOp", group, {})
+
+    foreign_op, foreign_group = next(
+        (op, g) for op, g in _all_grouped.items() if g != group
+    )
+    with pytest.raises(ValueError, match=f"belongs to {foreign_group!r}"):
+        _dispatch(foreign_op, group, {})
+
+
 def test_every_registered_operation_has_a_docstring():
     """`_op` raises at import if a function lacks a docstring; pin the
     guarantee directly so a future registry change can't quietly drop it."""
