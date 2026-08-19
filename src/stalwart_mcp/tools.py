@@ -39,36 +39,36 @@ def _slim_list(items: list, fields: set) -> list:
 stalwart_read = Group(
     "stalwart_read",
     "Query Stalwart mail server data (safe, read-only).\n\n"
-    "Call with operation=\"help\" to list all available read operations.\n"
+    "Call with operation=\"$help\" to list all available read operations.\n"
     "Otherwise pass the operation name and a JSON object with parameters.\n\n"
-    "Example: stalwart_read(operation=\"ListPrincipals\", "
+    "Example: stalwart_read(operation=\"$ListPrincipals\", "
     "params={\"types\": \"individual\", \"limit\": 20})",
 )
 
 stalwart_write = Group(
     "stalwart_write",
     "Create or update Stalwart resources (non-destructive).\n\n"
-    "Call with operation=\"help\" to list all available write operations.\n"
+    "Call with operation=\"$help\" to list all available write operations.\n"
     "Otherwise pass the operation name and a JSON object with parameters.\n\n"
-    "Example: stalwart_write(operation=\"CreatePrincipal\", "
+    "Example: stalwart_write(operation=\"$CreatePrincipal\", "
     "params={\"type\": \"individual\", \"name\": \"user@example.com\"})",
 )
 
 stalwart_delete = Group(
     "stalwart_delete",
     "Delete Stalwart resources (destructive, irreversible).\n\n"
-    "Call with operation=\"help\" to list all available delete operations.\n"
+    "Call with operation=\"$help\" to list all available delete operations.\n"
     "Otherwise pass the operation name and a JSON object with parameters.\n\n"
-    "Example: stalwart_delete(operation=\"DeletePrincipal\", "
+    "Example: stalwart_delete(operation=\"$DeletePrincipal\", "
     "params={\"id\": \"user@example.com\"})",
 )
 
 stalwart_admin = Group(
     "stalwart_admin",
     "Stalwart admin operations: reload, updates, diagnostics, maintenance.\n\n"
-    "Call with operation=\"help\" to list all available admin operations.\n"
+    "Call with operation=\"$help\" to list all available admin operations.\n"
     "Otherwise pass the operation name and a JSON object with parameters.\n\n"
-    "Example: stalwart_admin(operation=\"ReloadConfig\", params={\"dry_run\": true})",
+    "Example: stalwart_admin(operation=\"$ReloadConfig\", params={\"dry_run\": true})",
 )
 
 

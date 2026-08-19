@@ -12,10 +12,9 @@ import pytest
 import stalwart_mcp.tools as tools_module
 from stalwart_mcp.registry import ROOT, Group
 from stalwart_mcp.server import (
-    _EXAMPLE_OPERATION,
     _all_grouped,
     _group_ops,
-    _validate_doc_examples,
+    _render_group_doc,
     mcp,
 )
 
@@ -87,7 +86,7 @@ def test_every_registered_operation_has_a_docstring():
     assert checked > 0
 
 
-def test_group_doc_examples_name_registered_operations():
+def test_group_docs_resolve_operation_placeholders():
     """Group docs advertise example operations by hand, so a renamed tool function
     would otherwise leave an agent's first call against that group failing."""
     groups = [
@@ -97,24 +96,43 @@ def test_group_doc_examples_name_registered_operations():
     ]
     assert len(groups) == len(_group_ops)
     for group in groups:
-        for name in _EXAMPLE_OPERATION.findall(group.doc):
-            if name == "help":
-                continue
-            assert name in _group_ops[group.name], (
-                f"{group.name} example names {name!r}, which it does not expose"
-            )
+        rendered = _render_group_doc(group.name, group.doc, _group_ops[group.name])
+        assert "$" not in rendered, f"{group.name} doc left a placeholder unrendered"
 
 
-def test_doc_example_validation_rejects_unknown_operation():
-    """The registration-time guard itself: unknown names raise, "help" is allowed."""
+def test_render_group_doc_rejects_unknown_placeholder():
+    """The registration-time guard itself: an unresolvable name aborts startup."""
     with pytest.raises(RuntimeError, match="NoSuchOp"):
-        _validate_doc_examples(
+        _render_group_doc(
             "stalwart_read",
-            'Example: stalwart_read(operation="NoSuchOp")',
+            'Example: stalwart_read(operation="$NoSuchOp")',
             {"ListPrincipals": None},
         )
 
-    _validate_doc_examples("stalwart_read", 'operation="help"', {})
+
+def test_render_group_doc_rejects_hardcoded_operation():
+    """A literal operation name skips the registry, so it is rejected outright."""
+    with pytest.raises(RuntimeError, match="hardcodes"):
+        _render_group_doc(
+            "stalwart_read",
+            'Example: stalwart_read(operation="ListPrincipals")',
+            {"ListPrincipals": None},
+        )
+
+    with pytest.raises(RuntimeError, match="hardcodes"):
+        _render_group_doc(
+            "stalwart_read",
+            'Example: stalwart_read(operation = "ListPrincipals")',
+            {"ListPrincipals": None},
+        )
+
+
+def test_render_group_doc_resolves_meta_and_keeps_generic_form():
+    """`help` always resolves; `<...>` stays a deliberately generic placeholder."""
+    rendered = _render_group_doc(
+        "stalwart_read", 'operation="$help" or operation="<OpName>"', {}
+    )
+    assert rendered == 'operation="help" or operation="<OpName>"'
 
 
 def test_operation_counts_per_group():
