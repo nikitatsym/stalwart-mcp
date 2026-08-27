@@ -60,8 +60,9 @@ def test_every_decorated_op_is_registered_in_its_group():
 
 
 def test_dispatch_unknown_operation_raises():
-    """Unknown/wrong-group ops raise ValueError (v2 style), never a
-    `{"error": ...}` payload an agent could mistake for success."""
+    """Unknown/wrong-group ops raise ValueError inside `_dispatch`; the
+    registered tool is the single seam that turns that into an error result,
+    so this layer must never return a payload of its own."""
     from stalwart_mcp.server import _dispatch
 
     group = next(iter(EXPECTED_GROUPS))
