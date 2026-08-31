@@ -179,10 +179,15 @@ stalwart_write = Group(
 stalwart_delete = Group(
     "stalwart_delete",
     "Delete Stalwart resources (destructive, irreversible).\n\n"
+    "Every operation here permanently removes data and requires confirm=true; "
+    "a call without it is refused so a single mis-fired tool call cannot "
+    "destroy anything.\n\n"
     "Call with operation=\"$help\" to list all available delete operations.\n"
-    "Otherwise pass the operation name and a JSON object with parameters.\n\n"
+    "Otherwise pass the operation name, a JSON object with parameters, and "
+    "confirm=true.\n\n"
     "Example: stalwart_delete(operation=\"$DeletePrincipal\", "
-    "params={\"type\": \"account\", \"id\": \"a\"})",
+    "params={\"type\": \"account\", \"id\": \"a\"}, confirm=true)",
+    requires_confirm=True,
 )
 
 stalwart_admin = Group(

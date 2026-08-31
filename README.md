@@ -42,3 +42,13 @@ and `SetObjects` in addition to the curated operations below.
 | `stalwart_admin` | Reload, updates, diagnostics, store maintenance, reindex |
 
 Call any group with `operation="help"` to list available operations.
+
+## Destructive operations
+
+Every `stalwart_delete` operation is irreversible and requires `confirm=true`
+on the call; without it the operation is refused and nothing is deleted. This
+is a guard against a mis-fired tool call, not an authorization boundary — the
+real boundary is the API key. `STALWART_TOKEN` carries whatever permissions it
+was created with, so for agent use create a key scoped to what the agent
+actually needs (read-only where possible) rather than handing it a full admin
+key. Keys are managed in the Stalwart webadmin under Settings → API Keys.
