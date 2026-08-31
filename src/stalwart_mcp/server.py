@@ -232,19 +232,36 @@ def _register_tools():
         for pascal_name in ops:
             _all_grouped[pascal_name] = group_name
 
-        def _make_tool(gname, gdoc):
-            def tool_fn(operation: str, params: dict | None = None):
-                params = params or {}
-                if operation == "help":
-                    return _build_help(gname)
-                return _dispatch(operation, gname, params)
+        def _make_tool(gname, gdoc, requires_confirm):
+            if requires_confirm:
+
+                def tool_fn(operation: str, params: dict | None = None, confirm: bool = False):
+                    params = params or {}
+                    if operation == "help":
+                        return _build_help(gname)
+                    if not confirm:
+                        raise ValueError(
+                            f"{operation!r} is irreversible and was called without "
+                            "confirm=true. Nothing was deleted. Re-run with "
+                            "confirm=true only if the caller has explicitly "
+                            "approved this exact operation."
+                        )
+                    return _dispatch(operation, gname, params)
+
+            else:
+
+                def tool_fn(operation: str, params: dict | None = None):
+                    params = params or {}
+                    if operation == "help":
+                        return _build_help(gname)
+                    return _dispatch(operation, gname, params)
 
             tool_fn.__name__ = gname
             tool_fn.__qualname__ = gname
             tool_fn.__doc__ = gdoc
             return tool_fn
 
-        mcp.tool()(_safe_tool(_make_tool(group_name, doc)))
+        mcp.tool()(_safe_tool(_make_tool(group_name, doc, group.requires_confirm)))
 
 
 _register_tools()

@@ -66,11 +66,51 @@ _SPEC_PATH = Path(__file__).parent / "stalwart-openapi.json"
 
 # Ops whose call shape the extractor below cannot read. ONLY code shapes belong
 # here - never a name mismatch, which is the whole point of this test.
-UNANALYZABLE_OK: dict[str, str] = {}
+#
+# Since Stalwart 0.16 the management surface is JMAP, so most ops route through
+# the module's JMAP helpers instead of the REST client verbs this extractor
+# reads. Those calls are not unchecked: tests/test_jmap_conformance.py reads
+# the same op sources and validates every JMAP call against the 0.16 registry
+# grammar (cataloged object types, no query on singletons, dispatchable
+# Action/Task variants).
+_JMAP_LAYER = (
+    "routes through the JMAP registry helpers (_query/_get/_query_get/_set/"
+    "_action/_task) or the client's JMAP/upload methods; validated against the "
+    "0.16 registry grammar in tests/test_jmap_conformance.py"
+)
+UNANALYZABLE_OK: dict[str, str] = {
+    op: _JMAP_LAYER
+    for op in (
+        # read
+        "get_objects", "query_objects", "list_principals", "show_principal",
+        "get_dns_records", "get_queue_status", "list_queue_messages",
+        "show_queue_message", "list_queued_reports", "list_dmarc_reports",
+        "list_tls_reports", "list_arf_reports", "list_dkim_signatures",
+        "list_logs", "list_metrics", "list_traces", "show_trace", "list_tasks",
+        "list_deleted_messages", "list_blocked_ips",
+        # write
+        "set_objects", "create_principal", "update_principal", "start_queue",
+        "stop_queue", "reschedule_message", "reschedule_messages",
+        "generate_dkim", "publish_dns", "train_spam", "train_ham",
+        "classify_spam", "restore_deleted_messages", "change_password",
+        "block_ip",
+        # delete
+        "delete_principal", "destroy_objects", "delete_queue_message",
+        "delete_queue_messages",
+        # admin
+        "reload_config", "reload_certificates", "reload_lookup_stores",
+        "reload_blocked_ips", "update_apps", "invalidate_caches",
+        "validate_dmarc", "run_maintenance",
+    )
+}
 
 # Ops with no wire call of their own: they only drive other registered ops,
 # whose calls are checked in their own right.
-NO_WIRE_CALL_OK: frozenset[str] = frozenset()
+NO_WIRE_CALL_OK: frozenset[str] = frozenset({
+    # Static catalog lookup; the catalogs themselves are checked in
+    # tests/test_jmap_conformance.py.
+    "list_object_types",
+})
 
 
 @dataclass(frozen=True)
@@ -94,6 +134,24 @@ SPEC_GAPS: dict[str, _SpecGap] = {
         "/healthz/live",
         "the anonymous liveness probe routed in crates/http/src/request.rs, "
         "outside the /api management surface the spec documents",
+    ),
+    "get_delivery_token": _SpecGap(
+        "GET",
+        "/api/token/delivery",
+        "0.16 endpoint (crates/http/src/api/mod.rs) issuing short-lived tokens "
+        "for the live SSE streams; the pinned spec predates it",
+    ),
+    "get_metrics_token": _SpecGap(
+        "GET",
+        "/api/token/metrics",
+        "0.16 endpoint (crates/http/src/api/mod.rs) issuing short-lived tokens "
+        "for the live SSE streams; the pinned spec predates it",
+    ),
+    "get_tracing_token": _SpecGap(
+        "GET",
+        "/api/token/tracing",
+        "0.16 endpoint (crates/http/src/api/mod.rs) issuing short-lived tokens "
+        "for the live SSE streams; the pinned spec predates it",
     ),
 }
 
@@ -120,21 +178,10 @@ class _QueryWaiver:
 # Rust source at _SPEC_TAG. Trusting the spec here would re-introduce the exact
 # silent-ignore bug this module exists to catch, so the waiver is explicit
 # rather than a special case buried in the matcher.
-SPEC_WRONG_QUERY: dict[str, _QueryWaiver] = {
-    "reschedule_messages": _QueryWaiver(
-        method="PATCH",
-        path="/api/queue/messages",
-        phantom=frozenset({"filter"}),
-        accept=frozenset({"text"}),
-        why=(
-            "PATCH /queue/messages (bulk) filters through fetch_queued_messages in "
-            "crates/http/src/management/queue.rs, which reads queue/text/from/to/"
-            "before/after/page/limit/values/range-*/max-total and never `filter`. "
-            "`filter` is only read by the single-message PATCH and DELETE handlers; "
-            "the spec has attributed it to the bulk endpoint since 0.11"
-        ),
-    ),
-}
+# No surviving REST call currently disagrees with the pinned spec; the entry
+# for the old PATCH /api/queue/messages went away with the endpoint itself
+# (queue management is JMAP x:QueuedMessage/set since 0.16).
+SPEC_WRONG_QUERY: dict[str, _QueryWaiver] = {}
 
 # Client verb -> HTTP method.
 _CLIENT_VERBS = {

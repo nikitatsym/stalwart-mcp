@@ -140,8 +140,8 @@ def test_operation_counts_per_group():
     """Pinned counts: walking only decorated functions cannot notice one that
     lost its decorator, so an op silently leaving the MCP surface needs this."""
     assert {g: len(ops) for g, ops in _group_ops.items()} == {
-        "stalwart_read": 19,
-        "stalwart_write": 16,
-        "stalwart_delete": 11,
-        "stalwart_admin": 10,
+        "stalwart_read": 21,
+        "stalwart_write": 15,
+        "stalwart_delete": 4,
+        "stalwart_admin": 11,
     }

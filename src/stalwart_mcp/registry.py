@@ -1,11 +1,17 @@
 class Group:
-    """A named group of MCP tool operations exposed as a single meta-tool."""
+    """A named group of MCP tool operations exposed as a single meta-tool.
 
-    __slots__ = ("doc", "name")
+    ``requires_confirm`` marks a group whose operations are irreversible: the
+    generated meta-tool grows a ``confirm`` parameter and refuses every
+    operation (except ``help``) until the caller passes ``confirm=True``.
+    """
 
-    def __init__(self, name: str, doc: str):
+    __slots__ = ("doc", "name", "requires_confirm")
+
+    def __init__(self, name: str, doc: str, requires_confirm: bool = False):
         self.name = name
         self.doc = doc
+        self.requires_confirm = requires_confirm
 
 
 ROOT = Group("root", "")
