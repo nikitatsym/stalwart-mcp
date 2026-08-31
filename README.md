@@ -2,6 +2,19 @@
 
 MCP server for [Stalwart](https://stalw.art/) mail server.
 
+## Compatibility
+
+| stalwart-mcp | Stalwart |
+|--------------|----------|
+| 2.x          | >= 0.16 (JMAP management API) |
+| 1.x          | <= 0.15 (REST management API) |
+
+Stalwart 0.16 replaced the REST management API with a JMAP-based registry
+(`x:{Type}/get|set|query` under `urn:stalwart:jmap`). Version 2.x speaks that
+API and also exposes the full registry generically: any of the 117 object
+types can be read, queried, and modified through `GetObjects`, `QueryObjects`,
+and `SetObjects` in addition to the curated operations below.
+
 ## Install
 
 ```json

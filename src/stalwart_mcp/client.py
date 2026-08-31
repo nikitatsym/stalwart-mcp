@@ -12,13 +12,11 @@ class APIError(Exception):
         super().__init__(f"{method} {path} -> {status}: {body}")
 
 
-class JmapMethodError(Exception):
+class JmapMethodError(APIError):
     """A JMAP method call returned an error response."""
 
     def __init__(self, method: str, error: dict):
-        self.method = method
-        self.error = error
-        super().__init__(f"{method} -> {error.get('type', 'error')}: {error.get('description', error)}")
+        super().__init__(400, "JMAP", method, error)
 
 
 JMAP_CORE = "urn:ietf:params:jmap:core"
@@ -123,3 +121,10 @@ class StalwartClient:
         args = {"accountId": acct, **args}
         responses = self.jmap([[method, args, "c0"]], using=using)
         return responses[0][1] if responses else None
+
+    def upload(self, data: bytes, content_type: str = "message/rfc822") -> dict:
+        """Upload a blob via the JMAP upload endpoint; returns {blobId, size, type}."""
+        session = self.jmap_session()
+        url = session["uploadUrl"].replace("{accountId}", self.account_id())
+        r = self._http.post(url, content=data, headers={"Content-Type": content_type})
+        return self._handle(r)
