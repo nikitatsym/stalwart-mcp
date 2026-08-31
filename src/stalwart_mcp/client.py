@@ -12,6 +12,24 @@ class APIError(Exception):
         super().__init__(f"{method} {path} -> {status}: {body}")
 
 
+class JmapMethodError(Exception):
+    """A JMAP method call returned an error response."""
+
+    def __init__(self, method: str, error: dict):
+        self.method = method
+        self.error = error
+        super().__init__(f"{method} -> {error.get('type', 'error')}: {error.get('description', error)}")
+
+
+JMAP_CORE = "urn:ietf:params:jmap:core"
+JMAP_PRINCIPALS = "urn:ietf:params:jmap:principals"
+JMAP_MAIL = "urn:ietf:params:jmap:mail"
+JMAP_QUOTA = "urn:ietf:params:jmap:quota"
+STALWART = "urn:stalwart:jmap"
+
+DEFAULT_USING = [JMAP_CORE, JMAP_PRINCIPALS, STALWART]
+
+
 class StalwartClient:
     def __init__(
         self,
@@ -25,7 +43,9 @@ class StalwartClient:
             base_url=self._base,
             headers={"Authorization": f"Bearer {self._token}"},
             timeout=30.0,
+            follow_redirects=True,
         )
+        self._session: dict | None = None
 
     def _handle(self, r: httpx.Response):
         if r.status_code >= 400:
@@ -68,3 +88,38 @@ class StalwartClient:
 
     def delete(self, path: str, **kwargs):
         return self._handle(self._http.delete(path, **kwargs))
+
+    # ── JMAP (Stalwart >= 0.16 management surface) ────────────────────
+
+    def jmap_session(self) -> dict:
+        if self._session is None:
+            self._session = self._handle(self._http.get("/.well-known/jmap"))
+        return self._session
+
+    def account_id(self) -> str:
+        session = self.jmap_session()
+        primaries = session.get("primaryAccounts", {})
+        for urn in (JMAP_PRINCIPALS, JMAP_CORE, JMAP_MAIL):
+            if urn in primaries:
+                return primaries[urn]
+        accounts = session.get("accounts", {})
+        if accounts:
+            return next(iter(accounts))
+        raise APIError(500, "GET", "/.well-known/jmap", "no JMAP account available for this token")
+
+    def jmap(self, method_calls: list, using: list | None = None) -> list:
+        """POST a JMAP request; return methodResponses, raising on method errors."""
+        body = {"using": using or DEFAULT_USING, "methodCalls": method_calls}
+        result = self._handle(self._http.post("/jmap", json=body))
+        responses = result.get("methodResponses", [])
+        for name, payload, _tag in responses:
+            if name == "error":
+                raise JmapMethodError(method_calls[0][0], payload)
+        return responses
+
+    def jmap_one(self, method: str, args: dict, using: list | None = None):
+        """Call a single JMAP method and return its response arguments."""
+        acct = self.account_id()
+        args = {"accountId": acct, **args}
+        responses = self.jmap([[method, args, "c0"]], using=using)
+        return responses[0][1] if responses else None
